@@ -1,8 +1,9 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { company } from '../data/site.js';
+import { company, contact, founder, technicalAreas, regions } from '../data/site.js';
 import { url } from '../utils.js';
+import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 
 interface Props {
@@ -15,7 +16,38 @@ const {
   description = `${company.name} delivers evidence-based solutions in Nutrition, Food Security, Health, WASH, MEAL and Third-Party Monitoring across Ethiopia.`,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | ${company.name} (${company.short})` : `${company.name} (${company.short}) | ${company.motto}`;
+const fullTitle = title
+  ? `${title} | ${company.name} (${company.short})`
+  : `${company.name} (${company.short}) | ${company.motto}`;
+
+// Absolute URLs need the live address, set as `site` in astro.config.mjs.
+// Until it is set, canonical links are left out and images use relative paths.
+const site = Astro.site;
+const abs = (path: string) => (site ? new URL(url(path), site).href : url(path));
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImage = abs('/og-image.png');
+
+// Structured data: tells Google who DMHC is (shown in search results and knowledge panels)
+const sameAs = [contact.linkedin].filter(Boolean);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: company.name,
+  alternateName: company.short,
+  slogan: company.motto,
+  description,
+  foundingDate: '2019-05',
+  ...(site && { url: new URL(url('/'), site).href }),
+  logo: abs('/images/logo-600.png'),
+  image: ogImage,
+  founder: { '@type': 'Person', name: founder.name, jobTitle: founder.role },
+  areaServed: [{ '@type': 'Country', name: 'Ethiopia' }, ...regions.filter((r) => !r.includes('Refugee')).map((r) => ({ '@type': 'AdministrativeArea', name: r }))],
+  knowsAbout: technicalAreas,
+  address: { '@type': 'PostalAddress', addressCountry: 'ET', ...(contact.address && { streetAddress: contact.address }) },
+  ...(contact.email && { email: contact.email }),
+  ...(contact.phone && { telephone: contact.phone }),
+  ...(sameAs.length && { sameAs }),
+};
 ---
 <!doctype html>
 <html lang="en">
@@ -24,17 +56,34 @@ const fullTitle = title ? `${title} | ${company.name} (${company.short})` : `${c
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#14306b" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href={url('/favicon-32.png')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={url('/favicon-48.png')} />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/site.webmanifest')} />
+
+    <!-- Link previews (WhatsApp, LinkedIn, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/png" href={url('/images/logo.png')} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${company.name}: ${company.motto}`} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {site && <link rel="sitemap" href={url('/sitemap-index.xml')} />}
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
     <Header />
-    <main>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <Footer />

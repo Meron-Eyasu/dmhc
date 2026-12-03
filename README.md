@@ -25,9 +25,9 @@ Other commands:
 ## Project structure
 
 ```
-public/
-  images/logo.png        Logo (also used as the browser tab icon)
+public/                  Files served as-is: favicons, social preview image (og-image.png), web manifest
 src/
+  assets/                Logo and emblem; Astro converts these to small WebP images at build time
   data/site.js           ALL site text: company info, services, clients, regions, contact details
   pages/                 One file per page (each file becomes a URL)
     index.astro          /           Home
@@ -35,6 +35,7 @@ src/
     services.astro       /services   Services and technical areas
     contact.astro        /contact    Contact details and message form
     404.astro            Page-not-found page
+    robots.txt.ts        Generates /robots.txt for search engines
   layouts/Layout.astro   Shared page wrapper (head, header, footer)
   components/            Reusable pieces: Header, Footer, ServiceCard, CallToAction, Icon
   styles/global.css      All styling (brand colours are at the top)
@@ -51,5 +52,10 @@ Most changes only need `src/data/site.js`:
 ## Before launch
 
 - [ ] Fill in the contact details in `src/data/site.js`
-- [ ] Set `site` in `astro.config.mjs` to the live web address
-- [ ] Shrink `public/images/logo.png` (currently about 1.4 MB)
+- [ ] Set `site` in `astro.config.mjs` to the live web address. This turns on the sitemap, canonical links and full-URL social preview images.
+
+## Built in
+
+- Optimized images (WebP, sized per screen), self-hosted font, no third-party requests
+- Smooth page transitions, skip-to-content link and visible keyboard focus
+- Social preview image, favicons, sitemap, robots.txt and Google structured data (Organization)

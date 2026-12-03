@@ -1,6 +1,8 @@
 ---
 import { company, navLinks } from '../data/site.js';
 import { url } from '../utils.js';
+import { Image } from 'astro:assets';
+import emblem from '../assets/emblem.png';
 
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isActive = (href: string) => {
@@ -11,7 +13,7 @@ const isActive = (href: string) => {
 <header class="site-header">
   <nav class="container nav" aria-label="Main">
     <a href={url('/')} class="brand" aria-label={`${company.short} home`}>
-      <span class="brand-mark" role="img" aria-label={`${company.short} logo`} style={`background-image:url(${url('/images/logo.png')})`}></span>
+      <Image src={emblem} alt="" width={58} height={49} densities={[1, 2]} class="brand-mark" loading="eager" />
       <span class="brand-text">
         <strong>{company.short}</strong>
         <span>CONSULTANCY</span>
