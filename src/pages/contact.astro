@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import { contact, services } from '../data/site.js';
+
+// While developing, empty contact details show a reminder; in the built site they are hidden.
+const showMissing = import.meta.env.DEV;
+
+const items = [
+  { key: 'email', label: 'Email', icon: 'mail', value: contact.email, href: contact.email && `mailto:${contact.email}` },
+  { key: 'phone', label: 'Phone', icon: 'phone', value: contact.phone, href: contact.phone && `tel:${contact.phone.replace(/\s/g, '')}` },
+  {
+    key: 'whatsapp',
+    label: 'WhatsApp',
+    icon: 'chat',
+    value: contact.whatsapp,
+    href: contact.whatsapp && `https://wa.me/${contact.whatsapp.replace(/[^\d]/g, '')}`,
+  },
+  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin', value: contact.linkedin && 'View our LinkedIn profile', href: contact.linkedin },
+  { key: 'address', label: 'Office', icon: 'pin', value: contact.address, href: '' },
+].filter((i) => i.value || showMissing);
+---
+<Layout title="Contact Us" description="Get in touch with DMHC about assessments, evaluations, research, third-party monitoring or training.">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Let's work together</h1>
+      <p>Planning an assessment, evaluation or monitoring assignment? Tell us about your project and we'll get back to you.</p>
+    </div>
+  </section>
+
+  <section class="bg-soft">
+    <div class="container contact-grid">
+      <div class="reveal">
+        <span class="eyebrow">Get in touch</span>
+        <h2>Contact details</h2>
+        <p class="lead">Reach us directly, or send a message using the form.</p>
+        <div class="contact-list">
+          {items.map((i) => {
+            const body = (
+              <>
+                <div class="icon"><Icon name={i.icon} size={22} /></div>
+                <div>
+                  <small>{i.label}</small>
+                  {i.value ? <strong>{i.value}</strong> : <span class="placeholder">Not set yet: add it in src/data/site.js</span>}
+                </div>
+              </>
+            );
+            return i.href ? (
+              <a class="contact-item" href={i.href} target={i.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{body}</a>
+            ) : (
+              <div class="contact-item">{body}</div>
+            );
+          })}
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contact-form" data-email={contact.email}>
+        <h3>Send us a message</h3>
+        <div class="row">
+          <div><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required /></div>
+          <div><label for="org">Organization</label><input id="org" name="org" autocomplete="organization" /></div>
+        </div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <label for="service">Service of interest</label>
+        <select id="service" name="service">
+          <option>General enquiry</option>
+          {services.map((s) => <option>{s.title}</option>)}
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+        <button class="btn btn-primary" type="submit">Send message →</button>
+        <p class="form-note">This opens your email app with your message ready to send.</p>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  // No server needed: the form opens the visitor's email app with the message filled in.
+  // To receive messages straight to an inbox instead, connect a form service such as Formspree.
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const to = form.dataset.email;
+    if (!to) {
+      alert('The contact email has not been set up yet.');
+      return;
+    }
+    const data = new FormData(form);
+    const get = (k: string) => String(data.get(k) ?? '');
+    const subject = `Enquiry: ${get('service')} - ${get('org') || get('name')}`;
+    const body = `Name: ${get('name')}\nOrganization: ${get('org')}\nEmail: ${get('email')}\nService: ${get('service')}\n\n${get('message')}`;
+    window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

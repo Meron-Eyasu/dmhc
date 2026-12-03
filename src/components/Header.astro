@@ -1,0 +1,46 @@
+---
+import { company, navLinks } from '../data/site.js';
+import { url } from '../utils.js';
+
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const target = url(href).replace(/\/$/, '') || '/';
+  return current === target;
+};
+---
+<header class="site-header">
+  <nav class="container nav" aria-label="Main">
+    <a href={url('/')} class="brand" aria-label={`${company.short} home`}>
+      <span class="brand-mark" role="img" aria-label={`${company.short} logo`} style={`background-image:url(${url('/images/logo.png')})`}></span>
+      <span class="brand-text">
+        <strong>{company.short}</strong>
+        <span>CONSULTANCY</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="nav-links" id="nav-links">
+      {navLinks.filter((l) => l.href !== '/contact').map((link) => (
+        <li>
+          <a href={url(link.href)} class:list={{ active: isActive(link.href) }} aria-current={isActive(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li><a href={url('/contact')} class="btn btn-primary">Contact Us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const links = document.querySelector<HTMLUListElement>('.nav-links');
+  toggle?.addEventListener('click', () => {
+    const open = links?.classList.toggle('open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

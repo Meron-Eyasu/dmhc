@@ -1,0 +1,55 @@
+# Dereje Mamo Hora Consultancy (DMHC) Website
+
+The website for DMHC: *Evidence. Partnership. Impact.*
+
+Built with [Astro](https://astro.build), a framework for fast content websites. The finished site is plain HTML and CSS, so any static host can serve it.
+
+## Requirements
+
+- [Node.js](https://nodejs.org) 22.23 or newer (LTS recommended)
+
+## Getting started
+
+```bash
+npm install      # first time only: installs Astro
+npm run dev      # starts the site at http://localhost:4321 and reloads on save
+```
+
+Other commands:
+
+| Command           | What it does                                        |
+| ----------------- | --------------------------------------------------- |
+| `npm run build`   | Builds the finished site into the `dist/` folder    |
+| `npm run preview` | Serves the built `dist/` folder to check it locally |
+
+## Project structure
+
+```
+public/
+  images/logo.png        Logo (also used as the browser tab icon)
+src/
+  data/site.js           ALL site text: company info, services, clients, regions, contact details
+  pages/                 One file per page (each file becomes a URL)
+    index.astro          /           Home
+    about.astro          /about      About, values, founder, coverage
+    services.astro       /services   Services and technical areas
+    contact.astro        /contact    Contact details and message form
+    404.astro            Page-not-found page
+  layouts/Layout.astro   Shared page wrapper (head, header, footer)
+  components/            Reusable pieces: Header, Footer, ServiceCard, CallToAction, Icon
+  styles/global.css      All styling (brand colours are at the top)
+```
+
+## Editing content
+
+Most changes only need `src/data/site.js`:
+
+- **Contact details:** fill in `contact`. Empty values are hidden on the live site.
+- **Services, clients, regions:** add or remove items in their lists, and the pages update automatically.
+- **Founder photo:** add the image to `public/images/` and set `founder.photo`, e.g. `'/images/dereje.jpg'`.
+
+## Before launch
+
+- [ ] Fill in the contact details in `src/data/site.js`
+- [ ] Set `site` in `astro.config.mjs` to the live web address
+- [ ] Shrink `public/images/logo.png` (currently about 1.4 MB)

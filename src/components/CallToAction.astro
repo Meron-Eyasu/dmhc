@@ -1,0 +1,19 @@
+---
+import { url } from '../utils.js';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Planning your next assessment or evaluation?',
+  text = "Tell us about your program and we'll put together the right team and approach for it.",
+} = Astro.props;
+---
+<section class="cta">
+  <div class="container reveal">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <a href={url('/contact')} class="btn">Get in touch →</a>
+  </div>
+</section>

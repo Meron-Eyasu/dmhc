@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+import { services, technicalAreas, whyUs } from '../data/site.js';
+---
+<Layout
+  title="Services"
+  description="Nutrition and SMART surveys, CMAM and IYCF evaluations, food security, health facility and WASH assessments, baseline and endline studies, data quality assessments, third-party monitoring, research and training."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Our services</span>
+      <h1>Technical services that improve program effectiveness</h1>
+      <p>From assessments and surveys to evaluation, independent verification and training, delivered across Ethiopia.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card-grid">
+        {services.map((s) => <ServiceCard {...s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Expertise</span>
+        <h2>Technical areas</h2>
+        <p class="lead">Multi-sector expertise across the humanitarian and development spectrum.</p>
+      </div>
+      <div class="pills center reveal">
+        {technicalAreas.map((a) => <span class="pill outline">{a}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why DMHC</span>
+        <h2>What you can expect from us</h2>
+      </div>
+      <div class="why-grid reveal">
+        {whyUs.map((w) => (
+          <div class="why">
+            <div class="check"><Icon name="check" size={18} /></div>
+            <h3>{w}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Layout>

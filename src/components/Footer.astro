@@ -1,0 +1,32 @@
+---
+import { company, navLinks, contact } from '../data/site.js';
+import { url } from '../utils.js';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <strong class="footer-name">{company.name}</strong>
+        <p class="motto">{company.motto}</p>
+        <p class="footer-slogan">{company.slogan}</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul class="footer-links">
+          {navLinks.map((link) => <li><a href={url(link.href)}>{link.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+          {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>}
+          {contact.address && <li>{contact.address}</li>}
+          <li><a href={url('/contact')}>Send us a message →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© {year} {company.name} ({company.short}). All rights reserved.</div>
+  </div>
+</footer>

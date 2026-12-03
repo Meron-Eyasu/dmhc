@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Icon from '../components/Icon.astro';
+import { company, values, founder, regions } from '../data/site.js';
+import { url } from '../utils.js';
+---
+<Layout title="About Us" description={company.summary}>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About us</span>
+      <h1>Evidence. Partnership. Impact.</h1>
+      <p>A registered Ethiopian consultancy supporting humanitarian and development organizations since {company.founded}.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container split top">
+      <div class="prose reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>Helping programs prove and improve their impact</h2>
+        <p>{company.summary}</p>
+        <p>
+          We help our partners design better programs, measure what matters, and demonstrate accountability and
+          impact to the communities they serve.
+        </p>
+      </div>
+      <div class="vm reveal">
+        <div class="vm-card">
+          <h3><Icon name="eye" size={22} /> Our vision</h3>
+          <p>{company.vision}</p>
+        </div>
+        <div class="vm-card navy">
+          <h3><Icon name="target" size={22} /> Our mission</h3>
+          <p>{company.mission}</p>
+        </div>
+        <div class="vm-card">
+          <h3><Icon name="star" size={22} /> Our promise</h3>
+          <p>{company.motto} {company.slogan}.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">What guides us</span>
+        <h2>Core values</h2>
+      </div>
+      <div class="pills center reveal">
+        {values.map((v) => <span class="pill outline">{v}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="founder">
+    <div class="container">
+      <div class="founder-card reveal">
+        <div class="avatar">
+          {founder.photo ? <img src={url(founder.photo)} alt={founder.name} /> : <span aria-hidden="true">{founder.initials}</span>}
+        </div>
+        <div>
+          <span class="eyebrow">{founder.role}</span>
+          <h3>{founder.name}</h3>
+          <div class="creds">{founder.credentials}</div>
+          <p>{founder.bio}</p>
+          <div class="expertise">
+            {founder.expertise.map((e) => <span>{e}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coverage">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Where we work</span>
+        <h2>Geographic coverage</h2>
+        <p class="lead">National reach, with field experience across Ethiopia's regions and refugee operations.</p>
+      </div>
+      <div class="regions reveal">
+        {regions.map((r) => (
+          <div class="region">
+            <Icon name={r === 'Refugee Operations' ? 'home' : 'pin'} size={20} />
+            {r}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction title="Let's work together" />
+</Layout>
