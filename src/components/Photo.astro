@@ -1,0 +1,17 @@
+---
+// A field photo, served as responsive WebP. Optional caption underneath.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  photo: { src: ImageMetadata; alt: string; caption?: string };
+  sizes: string;
+  class?: string;
+  caption?: boolean;
+}
+const { photo, sizes, class: className, caption = false } = Astro.props;
+---
+<figure class:list={['photo', className]}>
+  <Image src={photo.src} alt={photo.alt} widths={[400, 700, 1000, 1400].filter((w) => w <= photo.src.width)} sizes={sizes} />
+  {caption && photo.caption && <figcaption>{photo.caption}</figcaption>}
+</figure>

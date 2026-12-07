@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { photos } from '../data/photos.js';
 import { company, values, founder, regions } from '../data/site.js';
 import { url } from '../utils.js';
 ---
@@ -67,13 +69,34 @@ import { url } from '../utils.js';
           <span class="eyebrow">{founder.role}</span>
           <h3>{founder.name}</h3>
           <div class="creds">{founder.credentials}</div>
-          <p>{founder.bio}</p>
+          {founder.about.map((p) => <p>{p}</p>)}
           <div class="expertise">
             {founder.expertise.map((e) => <span>{e}</span>)}
           </div>
         </div>
       </div>
+
+      <dl class="founder-stats reveal">
+        {founder.highlights.map((h) => (
+          <div><dt>{h.label}</dt><dd>{h.value}</dd></div>
+        ))}
+      </dl>
+
+      <div class="founder-meta reveal">
+        <div>
+          <h4>Experience with</h4>
+          <p>{founder.experience.join(' · ')}</p>
+        </div>
+        <div>
+          <h4>Languages</h4>
+          <p>{founder.languages}</p>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <section class="photo-band">
+    <Photo photo={photos.team} sizes="100vw" class="band-photo" />
   </section>
 
   <section class="coverage pattern">

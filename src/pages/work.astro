@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Photo from '../components/Photo.astro';
+import { selectedWork } from '../data/site.js';
+import { gallery } from '../data/photos.js';
+---
+<Layout
+  title="Our Work"
+  description="Selected evaluations, surveys, third-party monitoring, research and training assignments for WFP, AICS, Action Against Hunger and UNICEF-supported programs across Ethiopia."
+>
+  <section class="page-hero pattern">
+    <div class="container">
+      <span class="eyebrow">Our work</span>
+      <h1>Evidence gathered in the field</h1>
+      <p>Evaluations, surveys, monitoring, research and training for UN agencies, international NGOs and government partners.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head split-head reveal">
+        <div>
+          <span class="eyebrow">Experience</span>
+          <h2>Selected assignments</h2>
+          <p class="lead">A selection of assignments led by our founder and team.</p>
+        </div>
+      </div>
+      <ol class="work-list">
+        {selectedWork.map((w) => (
+          <li class="work-item reveal">
+            <span class="work-area">{w.area}</span>
+            <h3>{w.title}</h3>
+            <p class="work-partner">{w.partner}</p>
+            <p class="work-meta">{[w.place, w.year].filter(Boolean).join(' · ')}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-soft">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">In the field</span>
+        <h2>Photos from our assignments</h2>
+        <p class="lead">Interviews, group discussions, site verification and training across Ethiopia.</p>
+      </div>
+      <div class="gallery">
+        {gallery.map((p) => (
+          <Photo photo={p} caption class="reveal" sizes="(max-width: 560px) 100vw, (max-width: 960px) 50vw, 380px" />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallToAction />
+</Layout>

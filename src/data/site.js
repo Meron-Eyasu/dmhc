@@ -30,6 +30,7 @@ export const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Our Work' },
   { href: '/contact', label: 'Contact' },
 ];
 
@@ -119,6 +120,19 @@ export const founder = {
   role: 'Founder & Lead Consultant',
   credentials: 'BSc, MPH · Certified in Project DPro · Results-Based Management',
   bio: 'Experienced Public Health and Nutrition Specialist with extensive experience supporting humanitarian and development programs.',
+  // From the founder's CV
+  about: [
+    'Dereje has more than 13 years of experience in nutrition, public health, emergency response, and monitoring and evaluation across Ethiopia, including in refugee camps and host communities.',
+    'He has led end-line evaluations, baseline studies, food security and nutrition surveys and third-party monitoring for partners such as WFP, AICS, Action Against Hunger and UNICEF-supported programs.',
+  ],
+  highlights: [
+    { value: '13+', label: 'years in humanitarian and development work' },
+    { value: '1,000+', label: 'health workers trained in managing acute malnutrition' },
+    { value: '100+', label: 'stabilization centers set up with health offices and partners' },
+    { value: '5', label: 'regions where he coordinated emergency nutrition' },
+  ],
+  experience: ['MSF', 'Humedica International Aid', 'Action Against Hunger', 'UNICEF-supported programs', 'Axiom Monitoring & Evaluation'],
+  languages: 'Afan Oromo, Amharic, English',
   expertise: [
     'Nutrition Programming',
     'Third-Party Monitoring',
@@ -165,4 +179,72 @@ export const whyUs = [
   'Cost-Effective Solutions',
   'High Quality Assurance Standards',
   'Extensive Humanitarian Experience',
+];
+
+// Selected assignments, from the founder's list of selected work.
+// Framed as the experience of the founder and team; confirm with the client which were done under DMHC.
+export const selectedWork = [
+  {
+    title: 'End-line evaluation of a multi-sectoral nutrition project',
+    partner: 'Action Against Hunger · German Federal Foreign Office',
+    place: 'Borena Zone and Somali Region',
+    year: '2026',
+    area: 'Evaluation',
+  },
+  {
+    title: 'Baseline survey and monitoring of a humanitarian and development project',
+    partner: 'Italian Agency for Development Cooperation (AICS)',
+    place: 'Afar Region',
+    year: '2025',
+    area: 'Third-party monitoring',
+  },
+  {
+    title: 'Standardized Feedback and Complaints Mechanism (FCM) manual',
+    partner: 'Italian Agency for Development Cooperation (AICS)',
+    place: 'Afar Region',
+    year: '2026',
+    area: 'Accountability',
+  },
+  {
+    title: 'Food Security and Nutrition Monitoring Survey',
+    partner: 'World Food Programme (WFP)',
+    place: 'Oromia Region',
+    year: '2025',
+    area: 'Survey',
+  },
+  {
+    title: 'Training on the Nutrient-Focused Approach (NFA) for government trainers',
+    partner: 'UNICEF · JICA',
+    place: 'Nationwide',
+    year: '2022',
+    area: 'Capacity building',
+  },
+  {
+    title: 'CMAM and IYCF monitoring and CMAM training reports',
+    partner: 'UNICEF-supported programs',
+    place: 'Multiple regions',
+    year: '2019–2024',
+    area: 'Nutrition',
+  },
+  {
+    title: 'Emergency nutrition monitoring and humanitarian situation reports',
+    partner: 'UNICEF-supported programs',
+    place: 'Oromia, incl. East Wollega',
+    year: '2022',
+    area: 'Emergency nutrition',
+  },
+  {
+    title: 'Desk review of Ethiopian traditional foods and their nutritional ingredients',
+    partner: 'Nutrition research',
+    place: 'Ethiopia',
+    year: '',
+    area: 'Research',
+  },
+  {
+    title: 'Study on antenatal care satisfaction and associated factors in public hospitals',
+    partner: 'Public health research',
+    place: 'Addis Ababa',
+    year: '2015',
+    area: 'Research',
+  },
 ];

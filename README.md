@@ -27,17 +27,19 @@ Other commands:
 ```
 public/                  Files served as-is: favicons, social preview image (og-image.png), web manifest
 src/
-  assets/                Logo and emblem; Astro converts these to small WebP images at build time
-  data/site.js           ALL site text: company info, services, clients, regions, contact details
+  assets/                Logo, emblem and field photos (assets/photos/); Astro converts these to WebP at build time
+  data/site.js           ALL site text: company info, services, founder, selected work, clients, contact details
+  data/photos.js         Field photos with their descriptions and gallery captions
   pages/                 One file per page (each file becomes a URL)
     index.astro          /           Home
     about.astro          /about      About, values, founder, coverage
     services.astro       /services   Services and technical areas
+    work.astro           /work       Selected assignments and photo gallery
     contact.astro        /contact    Contact details and message form
     404.astro            Page-not-found page
     robots.txt.ts        Generates /robots.txt for search engines
   layouts/Layout.astro   Shared page wrapper (head, header, footer)
-  components/            Reusable pieces: Header, Footer, ServiceList, CallToAction, Icon
+  components/            Reusable pieces: Header, Footer, ServiceList, Photo, CallToAction, Icon
   styles/global.css      All styling (brand colours and fonts are at the top)
 ```
 
@@ -47,6 +49,7 @@ Most changes only need `src/data/site.js`:
 
 - **Contact details:** edit `contact` (email, phone, WhatsApp, LinkedIn, office addresses). Empty values are hidden on the live site.
 - **Services, clients, regions:** add or remove items in their lists, and the pages update automatically.
+- **Photos:** add the image to `src/assets/photos/`, then list it in `src/data/photos.js`.
 - **Founder photo:** add the image to `public/images/` and set `founder.photo`, e.g. `'/images/dereje.jpg'`.
 
 ## Before launch
