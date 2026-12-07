@@ -6,7 +6,7 @@ import { company, values, founder, regions } from '../data/site.js';
 import { url } from '../utils.js';
 ---
 <Layout title="About Us" description={company.summary}>
-  <section class="page-hero">
+  <section class="page-hero pattern">
     <div class="container">
       <span class="eyebrow">About us</span>
       <h1>Evidence. Partnership. Impact.</h1>
@@ -15,7 +15,7 @@ import { url } from '../utils.js';
   </section>
 
   <section>
-    <div class="container split top">
+    <div class="container about-split">
       <div class="prose reveal">
         <span class="eyebrow">Who we are</span>
         <h2>Helping programs prove and improve their impact</h2>
@@ -25,19 +25,22 @@ import { url } from '../utils.js';
           impact to the communities they serve.
         </p>
       </div>
-      <div class="vm reveal">
-        <div class="vm-card">
-          <h3><Icon name="eye" size={22} /> Our vision</h3>
+      <div class="statement-stack reveal">
+        <article class="statement">
+          <span class="statement-icon"><Icon name="eye" size={22} /></span>
+          <h3>Our vision</h3>
           <p>{company.vision}</p>
-        </div>
-        <div class="vm-card navy">
-          <h3><Icon name="target" size={22} /> Our mission</h3>
+        </article>
+        <article class="statement dark">
+          <span class="statement-icon"><Icon name="target" size={22} /></span>
+          <h3>Our mission</h3>
           <p>{company.mission}</p>
-        </div>
-        <div class="vm-card">
-          <h3><Icon name="star" size={22} /> Our promise</h3>
+        </article>
+        <article class="statement">
+          <span class="statement-icon"><Icon name="star" size={22} /></span>
+          <h3>Our promise</h3>
           <p>{company.motto} {company.slogan}.</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
@@ -73,7 +76,7 @@ import { url } from '../utils.js';
     </div>
   </section>
 
-  <section class="coverage">
+  <section class="coverage pattern">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Where we work</span>

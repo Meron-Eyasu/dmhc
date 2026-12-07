@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import ServiceList from '../components/ServiceList.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
 import { services, technicalAreas, whyUs } from '../data/site.js';
@@ -9,7 +9,7 @@ import { services, technicalAreas, whyUs } from '../data/site.js';
   title="Services"
   description="Nutrition and SMART surveys, CMAM and IYCF evaluations, food security, health facility and WASH assessments, baseline and endline studies, data quality assessments, third-party monitoring, research and training."
 >
-  <section class="page-hero">
+  <section class="page-hero pattern">
     <div class="container">
       <span class="eyebrow">Our services</span>
       <h1>Technical services that improve program effectiveness</h1>
@@ -19,9 +19,7 @@ import { services, technicalAreas, whyUs } from '../data/site.js';
 
   <section>
     <div class="container">
-      <div class="card-grid">
-        {services.map((s) => <ServiceCard {...s} />)}
-      </div>
+      <ServiceList items={services} />
     </div>
   </section>
 
@@ -38,20 +36,21 @@ import { services, technicalAreas, whyUs } from '../data/site.js';
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="section-head reveal">
+  <section class="why-band pattern">
+    <div class="container why-layout">
+      <div class="why-intro reveal">
         <span class="eyebrow">Why DMHC</span>
         <h2>What you can expect from us</h2>
       </div>
-      <div class="why-grid reveal">
-        {whyUs.map((w) => (
-          <div class="why">
-            <div class="check"><Icon name="check" size={18} /></div>
-            <h3>{w}</h3>
-          </div>
+      <ol class="why-list reveal">
+        {whyUs.map((w, i) => (
+          <li>
+            <span class="why-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="why-title">{w}</span>
+            <span class="why-check"><Icon name="check" size={16} /></span>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 

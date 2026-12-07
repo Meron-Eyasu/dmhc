@@ -37,8 +37,8 @@ src/
     404.astro            Page-not-found page
     robots.txt.ts        Generates /robots.txt for search engines
   layouts/Layout.astro   Shared page wrapper (head, header, footer)
-  components/            Reusable pieces: Header, Footer, ServiceCard, CallToAction, Icon
-  styles/global.css      All styling (brand colours are at the top)
+  components/            Reusable pieces: Header, Footer, ServiceList, CallToAction, Icon
+  styles/global.css      All styling (brand colours and fonts are at the top)
 ```
 
 ## Editing content

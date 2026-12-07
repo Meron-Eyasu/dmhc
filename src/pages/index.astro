@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ServiceCard from '../components/ServiceCard.astro';
+import ServiceList from '../components/ServiceList.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Icon from '../components/Icon.astro';
 import { company, services, technicalAreas, clients, regions, whyUs } from '../data/site.js';
@@ -11,19 +11,16 @@ import logo from '../assets/logo.png';
 const featured = services.slice(0, 6);
 ---
 <Layout>
-  <section class="hero">
+  <section class="hero pattern">
     <div class="container hero-grid">
-      <div>
-        <div class="tags">
-          {['Nutrition', 'Food Security', 'Health', 'WASH', 'MEAL', 'TPM'].map((t) => <span>{t}</span>)}
-        </div>
-        <h1>Evidence-based solutions for <em>healthier, stronger</em> and more resilient communities</h1>
+      <div class="hero-copy">
+        <h1>Evidence-based solutions for <em>healthier, stronger</em> and more <em>resilient</em> communities</h1>
         <p>
           {company.name} ({company.short}) delivers technical consulting, research, monitoring, evaluation and
           third-party monitoring for humanitarian and development organizations across Ethiopia.
         </p>
         <div class="hero-actions">
-          <a href={url('/services')} class="btn btn-primary">Explore our services →</a>
+          <a href={url('/services')} class="btn btn-primary">Explore our services <Icon name="arrow" size={18} /></a>
           <a href={url('/contact')} class="btn btn-ghost">Work with us</a>
         </div>
       </div>
@@ -38,51 +35,51 @@ const featured = services.slice(0, 6);
         />
       </div>
     </div>
+
+    <div class="container">
+      <dl class="hero-stats">
+        <div><dt>Established</dt><dd>2019</dd></div>
+        <div><dt>Core services</dt><dd>{services.length}+</dd></div>
+        <div><dt>Technical areas</dt><dd>{technicalAreas.length}</dd></div>
+        <div><dt>Regions &amp; operations covered</dt><dd>{regions.length}</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <div class="stats">
-    <div class="container stats-grid">
-      <div class="stat"><strong>2019</strong><span>Established</span></div>
-      <div class="stat"><strong>{services.length}+</strong><span>Core services</span></div>
-      <div class="stat"><strong>{technicalAreas.length}</strong><span>Technical areas</span></div>
-      <div class="stat"><strong>{regions.length}</strong><span>Regions &amp; operations covered</span></div>
-    </div>
-  </div>
-
   <section>
-    <div class="container split">
+    <div class="container about-split">
       <div class="prose reveal">
         <span class="eyebrow">Who we are</span>
         <h2>A registered Ethiopian consultancy built on evidence</h2>
         <p>{company.summary}</p>
-        <a href={url('/about')} class="btn btn-outline">More about DMHC</a>
+        <a href={url('/about')} class="btn btn-outline">More about DMHC <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="vm reveal">
-        <div class="vm-card">
-          <h3><Icon name="eye" size={22} /> Our vision</h3>
+      <div class="statement-stack reveal">
+        <article class="statement">
+          <span class="statement-icon"><Icon name="eye" size={22} /></span>
+          <h3>Our vision</h3>
           <p>{company.vision}</p>
-        </div>
-        <div class="vm-card navy">
-          <h3><Icon name="target" size={22} /> Our mission</h3>
+        </article>
+        <article class="statement dark">
+          <span class="statement-icon"><Icon name="target" size={22} /></span>
+          <h3>Our mission</h3>
           <p>{company.mission}</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="bg-soft">
     <div class="container">
-      <div class="section-head reveal">
-        <span class="eyebrow">What we do</span>
-        <h2>Our services</h2>
-        <p class="lead">End-to-end technical support, from assessments and surveys to evaluation, verification and training.</p>
+      <div class="section-head split-head reveal">
+        <div>
+          <span class="eyebrow">What we do</span>
+          <h2>Our services</h2>
+          <p class="lead">End-to-end technical support, from assessments and surveys to evaluation, verification and training.</p>
+        </div>
+        <a href={url('/services')} class="btn btn-outline">See all {services.length} services <Icon name="arrow" size={18} /></a>
       </div>
-      <div class="card-grid">
-        {featured.map((s) => <ServiceCard {...s} />)}
-      </div>
-      <div class="center-action">
-        <a href={url('/services')} class="btn btn-outline">See all {services.length} services →</a>
-      </div>
+      <ServiceList items={featured} />
     </div>
   </section>
 
@@ -93,30 +90,32 @@ const featured = services.slice(0, 6);
         <h2>Selected clients</h2>
         <p class="lead">We are proud to have supported leading humanitarian and development partners.</p>
       </div>
-      <div class="clients-grid reveal">
+      <ul class="client-wall reveal">
         {clients.map((c) => (
-          <div class="client">
-            <div>{c.name}{c.note && <small>{c.note}</small>}</div>
-          </div>
+          <li>
+            <strong>{c.name}</strong>
+            {c.note && <small>{c.note}</small>}
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 
-  <section class="bg-soft">
-    <div class="container">
-      <div class="section-head reveal">
+  <section class="why-band pattern">
+    <div class="container why-layout">
+      <div class="why-intro reveal">
         <span class="eyebrow">Why DMHC</span>
         <h2>Why choose us</h2>
       </div>
-      <div class="why-grid reveal">
-        {whyUs.map((w) => (
-          <div class="why" style="background:#fff">
-            <div class="check"><Icon name="check" size={18} /></div>
-            <h3>{w}</h3>
-          </div>
+      <ol class="why-list reveal">
+        {whyUs.map((w, i) => (
+          <li>
+            <span class="why-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="why-title">{w}</span>
+            <span class="why-check"><Icon name="check" size={16} /></span>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
