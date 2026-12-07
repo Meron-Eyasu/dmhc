@@ -45,13 +45,13 @@ src/
 
 Most changes only need `src/data/site.js`:
 
-- **Contact details:** fill in `contact`. Empty values are hidden on the live site.
+- **Contact details:** edit `contact` (email, phone, WhatsApp, LinkedIn, office addresses). Empty values are hidden on the live site.
 - **Services, clients, regions:** add or remove items in their lists, and the pages update automatically.
 - **Founder photo:** add the image to `public/images/` and set `founder.photo`, e.g. `'/images/dereje.jpg'`.
 
 ## Before launch
 
-- [ ] Fill in the contact details in `src/data/site.js`
+- [x] Fill in the contact details in `src/data/site.js`
 - [ ] Set `site` in `astro.config.mjs` to the live web address. This turns on the sitemap, canonical links and full-URL social preview images.
 
 ## Built in

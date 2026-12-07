@@ -16,8 +16,10 @@ const items = [
     value: contact.whatsapp,
     href: contact.whatsapp && `https://wa.me/${contact.whatsapp.replace(/[^\d]/g, '')}`,
   },
-  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin', value: contact.linkedin && 'View our LinkedIn profile', href: contact.linkedin },
-  { key: 'address', label: 'Office', icon: 'pin', value: contact.address, href: '' },
+  { key: 'linkedin', label: 'LinkedIn', icon: 'linkedin', value: contact.linkedin && 'Dereje Mamo Hora on LinkedIn', href: contact.linkedin },
+  ...(contact.offices.length
+    ? contact.offices.map((o) => ({ key: o.label, label: o.label, icon: 'pin', value: o.address, href: '' }))
+    : [{ key: 'office', label: 'Office', icon: 'pin', value: '', href: '' }]),
 ].filter((i) => i.value || showMissing);
 ---
 <Layout title="Contact Us" description="Get in touch with DMHC about assessments, evaluations, research, third-party monitoring or training.">

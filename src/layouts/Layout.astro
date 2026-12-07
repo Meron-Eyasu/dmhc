@@ -29,7 +29,6 @@ const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
 const ogImage = abs('/og-image.png');
 
 // Structured data: tells Google who DMHC is (shown in search results and knowledge panels)
-const sameAs = [contact.linkedin].filter(Boolean);
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -41,13 +40,14 @@ const organization = {
   ...(site && { url: new URL(url('/'), site).href }),
   logo: abs('/images/logo-600.png'),
   image: ogImage,
-  founder: { '@type': 'Person', name: founder.name, jobTitle: founder.role },
+  founder: { '@type': 'Person', name: founder.name, jobTitle: founder.role, ...(contact.linkedin && { sameAs: [contact.linkedin] }) },
   areaServed: [{ '@type': 'Country', name: 'Ethiopia' }, ...regions.filter((r) => !r.includes('Refugee')).map((r) => ({ '@type': 'AdministrativeArea', name: r }))],
   knowsAbout: technicalAreas,
-  address: { '@type': 'PostalAddress', addressCountry: 'ET', ...(contact.address && { streetAddress: contact.address }) },
+  address: contact.offices.length
+    ? contact.offices.map((o) => ({ '@type': 'PostalAddress', addressCountry: 'ET', streetAddress: o.address }))
+    : { '@type': 'PostalAddress', addressCountry: 'ET' },
   ...(contact.email && { email: contact.email }),
   ...(contact.phone && { telephone: contact.phone }),
-  ...(sameAs.length && { sameAs }),
 };
 ---
 <!doctype html>

@@ -14,13 +14,16 @@ export const company = {
     'To support organizations with high-quality technical services that improve program effectiveness, accountability, and impact.',
 };
 
-// TODO: fill in the real contact details. Leave a value as '' to hide that line on the site.
+// Contact details. Leave a value as '' (or a list empty) to hide it on the site.
 export const contact = {
-  email: '',
-  phone: '',
-  whatsapp: '',
-  linkedin: '',
-  address: '',
+  email: 'derejemamohora@gmail.com',
+  phone: '+251 93 298 8530',
+  whatsapp: '+251 93 298 8530',
+  linkedin: 'https://www.linkedin.com/in/dereje-mamo-hora-208a0014b/',
+  offices: [
+    { label: 'Holeta office', address: 'Holeta Administration Town, Oromia Region' },
+    { label: 'Gelan office', address: 'Gelan Sub-city, Gelan Town, Biftu Gelan, Addis Ababa, Ethiopia' },
+  ],
 };
 
 export const navLinks = [

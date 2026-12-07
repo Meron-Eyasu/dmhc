@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
         <ul class="footer-links">
           {contact.email && <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
           {contact.phone && <li><a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>}
-          {contact.address && <li>{contact.address}</li>}
+          {contact.offices.map((o) => <li>{o.address}</li>)}
           <li><a href={url('/contact')}>Send us a message →</a></li>
         </ul>
       </div>
